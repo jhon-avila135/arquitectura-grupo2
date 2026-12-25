@@ -4,6 +4,17 @@ import java.util.Set;
 
 public class CalculadoraDeAfinidad {
 
+    public Afinidad calcular(PerfilParaAfinidad perfil, OfertaParaAfinidad oferta) {
+        int terminados = perfil.terminadosPorCategoria().getOrDefault(oferta.categoria(), 0);
+        int vecesElegido = perfil.vecesPorGusto().getOrDefault(oferta.gusto(), 0);
+
+        return new Afinidad(
+                puntosPorHabilidades(oferta.habilidades(), perfil.habilidades()),
+                puntosPorExperiencia(terminados),
+                puntosPorCercania(oferta.kmDesdeUce()),
+                puntosPorGustos(vecesElegido, oferta.aparicionesDelGusto()));
+    }
+
     public int puntosPorHabilidades(Set<String> pedidas, Set<String> propias) {
         long cumplidas = pedidas.stream().filter(propias::contains).count();
         long puntos = Math.round(40.0 * cumplidas / pedidas.size());
