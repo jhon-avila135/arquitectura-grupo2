@@ -41,6 +41,27 @@ class CalculadoraDeAfinidadTest {
         assertThat(calculadora.puntosPorExperiencia(7)).isEqualTo(25);
     }
 
+        @Test
+    void laCercaniaBajaTresPuntosPorKilometro() {
+        assertThat(calculadora.puntosPorCercania(0.8)).isEqualTo(19);
+        assertThat(calculadora.puntosPorCercania(1.0)).isEqualTo(18);
+        assertThat(calculadora.puntosPorCercania(3.1)).isEqualTo(12);
+    }
+
+    @Test
+    void laCercaniaSeQuedaEntreSeisYVeinte() {
+        assertThat(calculadora.puntosPorCercania(0)).isEqualTo(20);
+        assertThat(calculadora.puntosPorCercania(15)).isEqualTo(6);
+    }
+
+    @Test
+    void losGustosSubenConLasVecesQueLoEligio() {
+        assertThat(calculadora.puntosPorGustos(0, 3)).isEqualTo(4);
+        assertThat(calculadora.puntosPorGustos(1, 3)).isEqualTo(8);
+        assertThat(calculadora.puntosPorGustos(1, 2)).isEqualTo(10);
+        assertThat(calculadora.puntosPorGustos(3, 3)).isEqualTo(15);
+    }
+
     private int puntos(Set<String> pedidas) {
         return calculadora.puntosPorHabilidades(pedidas, habilidadesDeDani);
     }

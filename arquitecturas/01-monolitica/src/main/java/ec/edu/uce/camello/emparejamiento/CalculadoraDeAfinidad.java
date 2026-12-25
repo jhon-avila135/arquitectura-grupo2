@@ -16,4 +16,13 @@ public class CalculadoraDeAfinidad {
         }
         return trabajosTerminados == 1 ? 20 : 25;
     }
+
+
+    public int puntosPorCercania(double kmDesdeUce) {
+        return Math.clamp(Math.round(21 - 3 * kmDesdeUce), 6, 20);
+    }
+
+    public int puntosPorGustos(int vecesElegido, int apariciones) {
+        return (int) Math.round(4 + 11.0 * vecesElegido / apariciones);
+    }
 }
